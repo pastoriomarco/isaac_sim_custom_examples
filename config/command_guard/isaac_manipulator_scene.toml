@@ -1,0 +1,12 @@
+# Scene: isaac_manipulator_scene.usda (selected explicitly by the existing Isaac operator).
+# Kit native --merge-config reads this directly into Carb settings.
+# Disabled until integrated arm-writer cutover and live route age selection.
+[exts."manyforge.isaac.command_guard"]
+enabled = false
+articulation_prim_path = "/World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/root_joint"
+# Exact JTC joint order; excludes independently controlled gripper DOFs.
+joint_names = ["shoulder_pan_joint", "shoulder_lift_joint", "elbow_joint", "wrist_1_joint", "wrist_2_joint", "wrist_3_joint"]
+# Must equal the one host lane-profile value passed by Manager.
+command_topic = "/isaac_joint_commands"
+# max_command_age_ns is REQUIRED when enabled. No default or selected value.
+# Authorization/status derive as command_topic + /authorization or /guard_status.

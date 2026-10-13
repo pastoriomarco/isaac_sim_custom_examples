@@ -37,4 +37,21 @@ over "ur10e_robotiq2f_140_ROS"
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
     }
+
+    # The receiving guard replaces only the arm command path. Feedback and
+    # the independent Robotiq graph remain active in both authored scenes.
+    over "ur_action_graph"
+    {
+        over "articulation_controller" (
+            active = false
+        )
+        {
+        }
+
+        over "ros2_subscribe_joint_state" (
+            active = false
+        )
+        {
+        }
+    }
 }

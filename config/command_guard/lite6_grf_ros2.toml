@@ -1,0 +1,12 @@
+# Scene: lite6_grf_ros2.usda (selected explicitly by the existing Isaac operator).
+# Kit native --merge-config reads this directly into Carb settings.
+# Disabled until integrated arm-writer cutover and live route age selection.
+[exts."manyforge.isaac.command_guard"]
+enabled = false
+articulation_prim_path = "/UF_ROBOT/root_joint"
+# Exact JTC joint order; excludes independently controlled gripper DOFs.
+joint_names = ["joint1", "joint2", "joint3", "joint4", "joint5", "joint6"]
+# Must equal the one host lane-profile value passed by Manager.
+command_topic = "/isaac_joint_commands"
+# max_command_age_ns is REQUIRED when enabled. No default or selected value.
+# Authorization/status derive as command_topic + /authorization or /guard_status.
