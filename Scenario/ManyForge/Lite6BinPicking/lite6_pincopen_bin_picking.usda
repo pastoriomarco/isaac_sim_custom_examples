@@ -1,0 +1,276 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    endTimeCode = 1000000
+    metersPerUnit = 1
+    startTimeCode = 0
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+    subLayers = [
+        @../../../Robots/PollenRobotics/PincOpen/lite6_tool.usdc@,
+        @./reference_pile.usda@
+    ]
+)
+
+def PhysicsScene "physicsScene" (
+    prepend references = @../../../lite6_grf_ros2.usda@</physicsScene>
+)
+{
+    uniform token physxScene:broadphaseType = "SAP"
+    uint physxScene:timeStepsPerSecond = 120
+}
+
+def Xform "World"
+{
+    def Xform "lite6_grf_ros2" (
+        prepend references = @../../../lite6_grf_ros2.usda@</UF_ROBOT>
+    )
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, 0, 0)
+
+    }
+
+    def Cube "Table" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        color3f[] primvars:displayColor = [(0.34, 0.35, 0.36)]
+        double size = 1
+        double3 xformOp:scale = (1.2, 1.2, 0.1)
+        double3 xformOp:translate = (0, 0, -0.05)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Material "PileMaterial" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        float physics:dynamicFriction = 0.4
+        float physics:restitution = 0.1
+        float physics:staticFriction = 0.5
+    }
+
+    def Xform "Bin" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding:physics = </World/PileMaterial>
+
+        def Cube "Floor" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.13, 0.18, 0.24)]
+            double size = 1
+            double3 xformOp:scale = (0.32, 0.42, 0.01)
+            double3 xformOp:translate = (0.3, 0, 0.005)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WallXMinus" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.24, 0.31)]
+            double size = 1
+            double3 xformOp:scale = (0.01, 0.42, 0.15)
+            double3 xformOp:translate = (0.145, 0, 0.085)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WallXPlus" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.24, 0.31)]
+            double size = 1
+            double3 xformOp:scale = (0.01, 0.42, 0.15)
+            double3 xformOp:translate = (0.455, 0, 0.085)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WallYMinus" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.24, 0.31)]
+            double size = 1
+            double3 xformOp:scale = (0.3, 0.01, 0.15)
+            double3 xformOp:translate = (0.3, -0.205, 0.085)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WallYPlus" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.24, 0.31)]
+            double size = 1
+            double3 xformOp:scale = (0.3, 0.01, 0.15)
+            double3 xformOp:translate = (0.3, 0.205, 0.085)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Camera "OverheadCamera"
+    {
+        float2 clippingRange = (0.01, 10)
+        float focalLength = 9
+        float horizontalAperture = 16
+        token projection = "perspective"
+        float verticalAperture = 9
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0.3, 0, 0.65)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+    }
+
+    def DomeLight "Fill"
+    {
+        float inputs:intensity = 300
+    }
+
+    def DistantLight "Key"
+    {
+        float inputs:angle = 5
+        float inputs:intensity = 500
+        float3 xformOp:rotateXYZ = (20, 25, 0)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+
+}
+
+def "Graph"
+{
+    def OmniGraph "ROS_Camera" (
+        prepend references = @../../../test_scene_realsense_foundationpose_trocar.usda@</Graph/ROS_Camera>
+    )
+    {
+        over "RenderProduct"
+        {
+            custom rel inputs:cameraPrim = </World/OverheadCamera>
+            custom bool inputs:enabled = 1
+            custom uint inputs:height = 720
+            custom uint inputs:width = 1280
+        }
+
+        over "CameraInfoPublish"
+        {
+            custom bool inputs:enabled = 1
+            custom string inputs:frameId = "camera_color_optical_frame"
+            custom string inputs:topicName = "/camera_info"
+            custom bool inputs:useSystemTime = 1
+        }
+
+        over "RGBPublish"
+        {
+            custom bool inputs:enabled = 1
+            custom string inputs:frameId = "camera_color_optical_frame"
+            custom string inputs:topicName = "/image_rect"
+            custom bool inputs:useSystemTime = 1
+        }
+
+        over "DepthPublish"
+        {
+            custom bool inputs:enabled = 1
+            custom string inputs:frameId = "camera_color_optical_frame"
+            custom string inputs:topicName = "/depth"
+            custom bool inputs:useSystemTime = 1
+        }
+    }
+
+    def OmniGraph "ROS_JointStates" (
+        prepend references = @../../../test_scene_realsense_foundationpose_trocar.usda@</Graph/ROS_JointStates>
+    )
+    {
+        over "PublisherJointState"
+        {
+            custom rel inputs:targetPrim = </World/lite6_grf_ros2/root_joint>
+            custom string inputs:topicName = "/isaac_joint_states"
+        }
+
+        def OmniGraphNode "SubscriberJointStateArm" (
+            prepend apiSchemas = ["NodeGraphNodeAPI"]
+        )
+        {
+            custom uint64 inputs:context
+            prepend uint64 inputs:context.connect = </Graph/ROS_JointStates/Context.outputs:context>
+            custom uint inputs:execIn (
+                customData = {
+                    bool isExecution = 1
+                }
+            )
+            prepend uint inputs:execIn.connect = </Graph/ROS_JointStates/OnPlaybackTick.outputs:tick>
+            custom string inputs:nodeNamespace
+            custom string inputs:qosProfile
+            custom uint64 inputs:queueSize
+            custom string inputs:topicName = "/isaac_joint_commands"
+            token node:type = "isaacsim.ros2.bridge.ROS2SubscribeJointState"
+            int node:typeVersion = 2
+            custom double[] outputs:effortCommand
+            custom uint outputs:execOut (
+                customData = {
+                    bool isExecution = 1
+                }
+            )
+            custom token[] outputs:jointNames
+            custom double[] outputs:positionCommand
+            custom double outputs:timeStamp
+            custom double[] outputs:velocityCommand
+            uniform token ui:nodegraph:node:expansionState = "open"
+            uniform float2 ui:nodegraph:node:pos = (-421.82022, 564.5772)
+        }
+
+        def OmniGraphNode "ArticulationControllerArm" (
+            prepend apiSchemas = ["NodeGraphNodeAPI"]
+        )
+        {
+            custom double[] inputs:effortCommand
+            prepend double[] inputs:effortCommand.connect = </Graph/ROS_JointStates/SubscriberJointStateArm.outputs:effortCommand>
+            custom uint inputs:execIn (
+                customData = {
+                    bool isExecution = 1
+                }
+            )
+            prepend uint inputs:execIn.connect = </Graph/ROS_JointStates/OnPlaybackTick.outputs:tick>
+            custom int[] inputs:jointIndices
+            custom token[] inputs:jointNames
+            prepend token[] inputs:jointNames.connect = </Graph/ROS_JointStates/SubscriberJointStateArm.outputs:jointNames>
+            custom double[] inputs:positionCommand
+            prepend double[] inputs:positionCommand.connect = </Graph/ROS_JointStates/SubscriberJointStateArm.outputs:positionCommand>
+            custom string inputs:robotPath
+            custom rel inputs:targetPrim = </World/lite6_grf_ros2/root_joint> (
+                customData = {
+                    dictionary omni = {
+                        dictionary graph = {
+                            string relType = "target"
+                        }
+                    }
+                }
+            )
+            custom double[] inputs:velocityCommand
+            prepend double[] inputs:velocityCommand.connect = </Graph/ROS_JointStates/SubscriberJointStateArm.outputs:velocityCommand>
+            token node:type = "isaacsim.core.nodes.IsaacArticulationController"
+            int node:typeVersion = 1
+            uniform token ui:nodegraph:node:expansionState = "open"
+            uniform float2 ui:nodegraph:node:pos = (32.229332, 515.6884)
+        }
+
+        over "SubscriberJointStateGripper"
+        {
+            custom string inputs:topicName = "/isaac_joint_commands_gripper"
+        }
+
+        over "ArticulationControllerGripper"
+        {
+            custom rel inputs:targetPrim = </World/lite6_grf_ros2/root_joint>
+        }
+    }
+
+    def OmniGraph "ROS_Clock" (
+        prepend references = @../../../test_scene_realsense_foundationpose_trocar.usda@</Graph/ROS_Clock>
+    )
+    {
+    }
+}
+

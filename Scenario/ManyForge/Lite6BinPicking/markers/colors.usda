@@ -1,0 +1,106 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "blue" (
+    prepend references = @./capped.usdc@
+)
+{
+    over "geom"
+    {
+        texCoord2f[] primvars:st = [(0.4231, 0.5), (0.9615, 0.5)]
+    }
+}
+
+def Xform "dark_green" (
+    prepend references = @./capped.usdc@
+)
+{
+    over "geom"
+    {
+        texCoord2f[] primvars:st = [(0.6538, 0.5), (0.9615, 0.5)]
+    }
+}
+
+def Xform "grey" (
+    prepend references = @./capped.usdc@
+)
+{
+    over "geom"
+    {
+        texCoord2f[] primvars:st = [(0.8077, 0.5), (0.9615, 0.5)]
+    }
+}
+
+def Xform "light_blue" (
+    prepend references = @./capped.usdc@
+)
+{
+    over "geom"
+    {
+        texCoord2f[] primvars:st = [(0.3462, 0.5), (0.9615, 0.5)]
+    }
+}
+
+def Xform "light_green" (
+    prepend references = @./capped.usdc@
+)
+{
+    over "geom"
+    {
+        texCoord2f[] primvars:st = [(0.5769, 0.5), (0.9615, 0.5)]
+    }
+}
+
+def Xform "orange" (
+    prepend references = @./capped.usdc@
+)
+{
+    over "geom"
+    {
+        texCoord2f[] primvars:st = [(0.1154, 0.5), (0.9615, 0.5)]
+    }
+}
+
+def Xform "pink" (
+    prepend references = @./capped.usdc@
+)
+{
+    over "geom"
+    {
+        texCoord2f[] primvars:st = [(0.2692, 0.5), (0.9615, 0.5)]
+    }
+}
+
+def Xform "red" (
+    prepend references = @./capped.usdc@
+)
+{
+    over "geom"
+    {
+        texCoord2f[] primvars:st = [(0.1923, 0.5), (0.9615, 0.5)]
+    }
+}
+
+def Xform "violet" (
+    prepend references = @./capped.usdc@
+)
+{
+    over "geom"
+    {
+        texCoord2f[] primvars:st = [(0.5, 0.5), (0.9615, 0.5)]
+    }
+}
+
+def Xform "yellow" (
+    prepend references = @./capped.usdc@
+)
+{
+    over "geom"
+    {
+        texCoord2f[] primvars:st = [(0.0385, 0.5), (0.9615, 0.5)]
+    }
+}
+
