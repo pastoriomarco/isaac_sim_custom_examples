@@ -7,6 +7,7 @@
     timeCodesPerSecond = 60
     upAxis = "Z"
     subLayers = [
+        @./long_pads.usdc@,
         @../../../Robots/PollenRobotics/PincOpen/lite6_tool.usdc@,
         @./reference_pile.usda@
     ]
@@ -29,6 +30,129 @@ def Xform "World"
         quatd xformOp:orient = (1, 0, 0, 0)
         double3 xformOp:translate = (0, 0, 0)
 
+        # Start at the Program return_clear pose, including pre-Play rigid transforms.
+        over "link1"
+        {
+            over "joint2"
+            {
+                float drive:angular:physics:targetPosition = -44.97718691776962
+                float state:angular:physics:position = -44.97718691776962
+            }
+        }
+
+        over "link2"
+        {
+            double3 xformOp:translate = (-5.551115123125783e-17, -2.117582368135751e-22, 0.24349999427795416)
+            quatd xformOp:orient = (-0.2707328398206033, 0.27072573743126155, 0.6532285551586537, 0.6532256572275075)
+            over "joint3"
+            {
+                float drive:angular:physics:targetPosition = 44.97718691776962
+                float state:angular:physics:position = 44.97718691776962
+            }
+        }
+
+        over "link3"
+        {
+            double3 xformOp:translate = (-0.14150590504699467, -1.546479548481436e-06, 0.3851196516361193)
+            quatd xformOp:orient = (0.5002006501450986, 0.5002010770565543, -0.499796364055875, 0.4998017472782695)
+        }
+
+        over "link4"
+        {
+            double3 xformOp:translate = (0.08617391974606384, 2.0989648813010538e-07, 0.4719366927425022)
+            quatd xformOp:orient = (-1.5292728368886026e-06, 0.7073908452133089, 5.032926927558466e-06, 0.7068226029780965)
+            over "joint5"
+            {
+                float drive:angular:physics:targetPosition = 89.95437383553924
+                float state:angular:physics:position = 89.95437383553924
+            }
+        }
+
+        over "link5"
+        {
+            double3 xformOp:translate = (0.08617391974606387, 2.0989648813010517e-07, 0.4719366927425022)
+            quatd xformOp:orient = (-0.7071050316936374, 0.7071085306358941, 2.016630182346176e-06, -7.170810342668133e-06)
+        }
+
+        over "link6"
+        {
+            double3 xformOp:translate = (0.0861734652633029, -1.0031906695839622e-07, 0.40943669274327155)
+            quatd xformOp:orient = (4.299663546708335e-06, 0.9999999999630129, 6.496508519850439e-06, -3.6445440508329852e-06)
+        }
+
+        over "po_mount"
+        {
+            double3 xformOp:translate = (0.0861734652633029, -1.0031906695839622e-07, 0.40943669274327155)
+            quatf xformOp:orient = (4.299663546708335e-06, 0.9999999999630129, 6.496508519850439e-06, -3.6445440508329852e-06)
+        }
+
+        over "po_body"
+        {
+            double3 xformOp:translate = (0.0861734652633029, -1.0031906695839622e-07, 0.40943669274327155)
+            quatf xformOp:orient = (-7.63404659107079e-06, -0.7071042181654592, -1.5534039830370312e-06, 0.7071093441554306)
+        }
+
+        over "po_right_inner"
+        {
+            double3 xformOp:translate = (0.08617258019399585, 0.032499353685505716, 0.3459444132707143)
+            quatf xformOp:orient = (-7.63404659107079e-06, -0.7071042181654592, -1.5534039830370312e-06, 0.7071093441554306)
+        }
+
+        over "po_right_rocker"
+        {
+            double3 xformOp:translate = (0.08617243077393949, 0.043999353684109795, 0.3459443143789973)
+            quatf xformOp:orient = (-7.63404659107079e-06, -0.7071042181654592, -1.5534039830370312e-06, 0.7071093441554306)
+        }
+
+        over "po_right_jaw"
+        {
+            double3 xformOp:translate = (0.08617258755548006, 0.012499055796864292, 0.31130356910851015)
+            quatf xformOp:orient = (-7.63404659107079e-06, -0.7071042181654592, -1.5534039830370312e-06, 0.7071093441554306)
+        }
+
+        over "po_left_inner"
+        {
+            double3 xformOp:translate = (0.08617342474214057, -0.03250064630660438, 0.3459449722238973)
+            quatf xformOp:orient = (-7.63404659107079e-06, -0.7071042181654592, -1.5534039830370312e-06, 0.7071093441554306)
+        }
+
+        over "po_left_rocker"
+        {
+            double3 xformOp:translate = (0.08617357416219693, -0.04400064630520846, 0.34594507111561434)
+            quatf xformOp:orient = (-7.63404659107079e-06, -0.7071042181654592, -1.5534039830370312e-06, 0.7071093441554306)
+        }
+
+        over "po_left_jaw"
+        {
+            double3 xformOp:translate = (0.08617291238168959, -0.012500944200101135, 0.31130378409050363)
+            quatf xformOp:orient = (-7.63404659107079e-06, -0.7071042181654592, -1.5534039830370312e-06, 0.7071093441554306)
+        }
+
+        over "link_eef"
+        {
+            double3 xformOp:translate = (0.0861734652633029, -1.0031906695839622e-07, 0.40943669274327155)
+            quatd xformOp:orient = (4.299663546708335e-06, 0.9999999999630129, 6.496508519850439e-06, -3.6445440508329852e-06)
+            def Mesh "D435WithStand" (
+                prepend references = @../../../Robots/Ufactory/lite6/d435_bracket/d435_with_cam_stand.usda@
+            )
+            {
+            }
+
+            # Render aligned RGB-D from camera_color_optical_frame.
+            # Flange +Y is image right, -X is down, +Z is forward.
+            # USD camera axes are right, up and back.
+            def Camera "D435Color"
+            {
+                float2 clippingRange = (0.01, 10)
+                float focalLength = 9
+                float horizontalAperture = 16
+                token projection = "perspective"
+                float verticalAperture = 9
+                quatd xformOp:orient = (0, 0.7071067811865476, 0.7071067811865476, 0)
+                double3 xformOp:translate = (0.06746, -0.0325, 0.0237)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+        }
     }
 
     def Cube "Table" (
@@ -57,14 +181,23 @@ def Xform "World"
     {
         rel material:binding:physics = </World/PileMaterial>
 
+        def Mesh "Shell" (
+            prepend references = @./tray.usda@
+        )
+        {
+            double3 xformOp:scale = (1.6891665296728589, 1.5414282031451405, 0.5465977148225357)
+            double3 xformOp:translate = (0.3245144040769357, 0, 0.039985504228602906)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
         def Cube "Floor" (
             prepend apiSchemas = ["PhysicsCollisionAPI"]
         )
         {
-            color3f[] primvars:displayColor = [(0.13, 0.18, 0.24)]
+            token visibility = "invisible"
             double size = 1
-            double3 xformOp:scale = (0.32, 0.42, 0.01)
-            double3 xformOp:translate = (0.3, 0, 0.005)
+            double3 xformOp:scale = (0.32, 0.42, 0.00121)
+            double3 xformOp:translate = (0.3, 0, 0.000605)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         }
 
@@ -72,10 +205,10 @@ def Xform "World"
             prepend apiSchemas = ["PhysicsCollisionAPI"]
         )
         {
-            color3f[] primvars:displayColor = [(0.18, 0.24, 0.31)]
+            token visibility = "invisible"
             double size = 1
-            double3 xformOp:scale = (0.01, 0.42, 0.15)
-            double3 xformOp:translate = (0.145, 0, 0.085)
+            double3 xformOp:scale = (0.01, 0.42, 0.08)
+            double3 xformOp:translate = (0.144, 0, 0.04)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         }
 
@@ -83,10 +216,10 @@ def Xform "World"
             prepend apiSchemas = ["PhysicsCollisionAPI"]
         )
         {
-            color3f[] primvars:displayColor = [(0.18, 0.24, 0.31)]
+            token visibility = "invisible"
             double size = 1
-            double3 xformOp:scale = (0.01, 0.42, 0.15)
-            double3 xformOp:translate = (0.455, 0, 0.085)
+            double3 xformOp:scale = (0.01, 0.42, 0.08)
+            double3 xformOp:translate = (0.456, 0, 0.04)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         }
 
@@ -94,10 +227,10 @@ def Xform "World"
             prepend apiSchemas = ["PhysicsCollisionAPI"]
         )
         {
-            color3f[] primvars:displayColor = [(0.18, 0.24, 0.31)]
+            token visibility = "invisible"
             double size = 1
-            double3 xformOp:scale = (0.3, 0.01, 0.15)
-            double3 xformOp:translate = (0.3, -0.205, 0.085)
+            double3 xformOp:scale = (0.302, 0.01, 0.08)
+            double3 xformOp:translate = (0.3, -0.206, 0.04)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         }
 
@@ -105,24 +238,12 @@ def Xform "World"
             prepend apiSchemas = ["PhysicsCollisionAPI"]
         )
         {
-            color3f[] primvars:displayColor = [(0.18, 0.24, 0.31)]
+            token visibility = "invisible"
             double size = 1
-            double3 xformOp:scale = (0.3, 0.01, 0.15)
-            double3 xformOp:translate = (0.3, 0.205, 0.085)
+            double3 xformOp:scale = (0.302, 0.01, 0.08)
+            double3 xformOp:translate = (0.3, 0.206, 0.04)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         }
-    }
-
-    def Camera "OverheadCamera"
-    {
-        float2 clippingRange = (0.01, 10)
-        float focalLength = 9
-        float horizontalAperture = 16
-        token projection = "perspective"
-        float verticalAperture = 9
-        quatd xformOp:orient = (1, 0, 0, 0)
-        double3 xformOp:translate = (0.3, 0, 0.65)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
     }
 
     def DomeLight "Fill"
@@ -148,7 +269,7 @@ def "Graph"
     {
         over "RenderProduct"
         {
-            custom rel inputs:cameraPrim = </World/OverheadCamera>
+            custom rel inputs:cameraPrim = </World/lite6_grf_ros2/link_eef/D435Color>
             custom bool inputs:enabled = 1
             custom uint inputs:height = 720
             custom uint inputs:width = 1280

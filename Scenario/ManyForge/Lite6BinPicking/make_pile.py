@@ -31,7 +31,7 @@ def variation(seed: int) -> str:
         row, column = divmod(index, 6)
         x = 0.175 + column * 0.05 + rng.uniform(-0.005, 0.005)
         y = (-0.095 if row == 0 else 0.095) + rng.uniform(-0.009, 0.009)
-        z = 0.18 + layer * 0.021
+        z = 0.095 + layer * 0.021
         yaw = rng.choice((-90, 90)) + rng.uniform(-8, 8)
         half = math.radians(yaw) / 2
         lines.extend([
