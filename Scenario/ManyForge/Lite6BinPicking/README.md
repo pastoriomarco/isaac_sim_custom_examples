@@ -1,6 +1,8 @@
 # Lite 6 marker pile with PincOpen
 
-Simulation candidate. The 80 mm bin and marker pile have been checked with CPU physics. A pick from this layout still needs verification.
+The Isaac Sim 5.1 scene of ManyForge's bin picking example: a Lite 6 with PincOpen and a wrist camera picks markers from a bin 80 mm high. In simulation it has completed 8 picks out of 8. It has not been tried on hardware.
+
+**To run the example, follow the [ManyForge guide](https://github.com/pastoriomarco/manyforge/blob/main/docs/operations/ISAAC_LITE6_PINCOPEN_BIN_PICKING.md).** It has every step, from the downloads to the pick. This page describes the scene itself.
 
 ## Bin-picking pads
 
@@ -19,8 +21,7 @@ geometry credited below under CC BY-SA 4.0.
 
 ## Open and reset
 
-Keep the local `tray.usda` beside the stage. The bin needs no network access or conversion.
-If the file is missing, the five collision solids remain but the blue bin disappears.
+Keep `tray.usda` beside the stage. It is the visible bin. If the file is missing, the bin disappears but its five collision solids remain.
 
 Keep the repository directory structure. Open `lite6_pincopen_bin_picking.usda` as the root stage in Isaac Sim with the ROS 2 bridge and ROS 2 Simulation Interfaces (`isaacsim.ros2.sim_control`) enabled. Check that `/get_simulation_state` and `/set_simulation_state` are available before loading the ManyForge Scenario. The stage references the repository's `lite6_grf_ros2.usda` robot and physics scene and imports graph definitions from `test_scene_realsense_foundationpose_trocar.usda`. Keep the tool under `Robots/PollenRobotics/PincOpen` and the pile and marker layers beside the root stage.
 
@@ -50,7 +51,7 @@ The bracket and camera are visual geometry on the flange. They add no
 simulated mass or contact shapes. The PincOpen mount stays at the same
 flange pose. Check the corresponding collision geometry in ManyForge.
 
-The blue tray has an 80 mm rim.
+The bin has an 80 mm rim.
 Five invisible collision solids approximate the floor and walls. The floor
 top is at Z 1.21 mm, with the cavity from X 149 to 451 mm and Y −201 to
 201 mm. These solids omit the ribs, handles and corner detail. Check
@@ -84,9 +85,6 @@ for 20 seconds at 120 Hz. On an isolated CPU physics replay of the saved
 stage, all 119 markers stayed inside. Their highest visible point was
 74.45 mm above the table. The marker visuals reached up to 0.57 mm into
 the simple collision solids. Small visual clearances are approximate.
-
-For the matching Scenario, camera setup and model paths, see the
-[ManyForge marker picking guide](https://github.com/pastoriomarco/manyforge/blob/main/docs/operations/ISAAC_LITE6_PINCOPEN_BIN_PICKING.md).
 
 ## Vary the starting pile
 
