@@ -2011,7 +2011,7 @@ over "ActionGraph"
 }
 
 def "mac_n_cheese_centered" (
-    prepend apiSchemas = ["PhysicsMeshCollisionAPI", "PhysxRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxConvexHullCollisionAPI", "PhysxTriangleMeshSimplificationCollisionAPI", "PhysxConvexDecompositionCollisionAPI"]
+    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsMeshCollisionAPI", "PhysxRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysxConvexHullCollisionAPI", "PhysxTriangleMeshSimplificationCollisionAPI", "PhysxConvexDecompositionCollisionAPI"]
     prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/Food/mac_n_cheese_centered.usd@
 )
 {
@@ -2022,4 +2022,15 @@ def "mac_n_cheese_centered" (
     float3 xformOp:scale = (1, 1, 1)
     double3 xformOp:translate = (-0.4515472654593063, 0.07328052039862537, 0.11739996123439975)
     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+    rel material:binding:physics = </mac_n_cheese_centered/GripMaterial> (
+        bindMaterialAs = "weakerThanDescendants"
+    )
+
+    def Material "GripMaterial" (
+        prepend apiSchemas = ["PhysicsMaterialAPI"]
+    )
+    {
+        float physics:dynamicFriction = 1
+        float physics:staticFriction = 1
+    }
 }

@@ -71,7 +71,8 @@ cleanup of those two source layers is therefore the smallest reliable option.
 
 - disables the gripper's standalone articulation root;
 - attaches the gripper base through the UR `ee_joint`;
-- caps the master drive at 200 N for stable 60 Hz contact behavior;
+- caps the master drive at 40 N m, so a closing target past the part holds it
+  without squeezing it out of the fingers;
 - preserves NVIDIA's masses, collision shapes, limits, and mimic laws.
 
 The full and light scenes do not author `ee_link` transforms. This is a

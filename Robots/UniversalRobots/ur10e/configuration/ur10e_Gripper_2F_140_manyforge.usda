@@ -37,10 +37,11 @@ over "ur10e"
         {
             over "finger_joint"
             {
-                # NVIDIA's supported sample ships at 1000 N. The documented
-                # manipulator setup recommends 200 N to avoid contact
-                # penetration and linkage instability at a 60 Hz physics rate.
-                float drive:angular:physics:maxForce = 200
+                # Torque in N m on this revolute drive. NVIDIA's sample ships at
+                # 1000 and its manipulator setup recommends 200. A closing
+                # target past the part then squeezes it out of the fingers. 40
+                # holds the part and matches the effort the Programs ask for.
+                float drive:angular:physics:maxForce = 40
             }
         }
     }

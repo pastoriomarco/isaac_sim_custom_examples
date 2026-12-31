@@ -158,7 +158,7 @@ def _validate_gripper_composition(root: Path) -> None:
     max_force = layer.GetPropertyAtPath(
         "/ur10e/ee_link/joints/finger_joint.drive:angular:physics:maxForce"
     )
-    assert max_force is not None and max_force.default == 200.0
+    assert max_force is not None and max_force.default == 40.0
 
     attachment = layer.GetPropertyAtPath("/ur10e/joints/ee_joint.physics:body1")
     assert _items(attachment.targetPathList) == [
